@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유튜브 채널 전략 설문 | SNS Directing</title>
+<meta name="description" content="유튜브 채널 런칭을 위한 맞춤 전략 수립 설문입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --bg2: #141414;
+  --bg3: #1a1a1a;
+  --surface: #1e1e1e;
+  --surface2: #242424;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --gold: #c9a84c;
+  --gold2: #e8c97e;
+  --text: #f0ede8;
+  --text2: #a09890;
+  --text3: #605a54;
+  --success: #4ade80;
+  --r: 10px;
+  --rsm: 6px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(13,13,13,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700;
+  letter-spacing: 0.04em; color: var(--text);
+}
+.logo em { color: var(--gold); font-style: normal; }
+.header-sub {
+  font-size: 11px; color: var(--text3);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.75rem;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: ''; display: block;
+  width: 32px; height: 1px; background: var(--gold); opacity: 0.5;
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 700; line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+  max-width: 700px;
+}
+.hero-h1 span { color: var(--gold); }
+.hero-desc {
+  font-size: 15px; color: var(--text2); line-height: 1.8;
+  max-width: 480px; margin-bottom: 2.5rem;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 36px;
+  background: var(--gold);
+  color: #0d0d0d;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  cursor: pointer; border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.hero-cta:hover { background: var(--gold2); transform: translateY(-2px); }
+.hero-cta svg { width: 16px; height: 16px; }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+.hstat { text-align: center; }
+.hstat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--gold); display: block;
+}
+.hstat-lbl { font-size: 11px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ── SCROLL INDICATOR ── */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text3);
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+.scroll-hint svg { width: 14px; height: 14px; opacity: 0.4; }
+
+/* ── SURVEY SECTION ── */
+.survey-section {
+  max-width: 740px; margin: 0 auto;
+  padding: 5rem 2rem 8rem;
+}
+.section-label {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border2);
+}
+
+/* progress */
+.progress-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 16px;
+}
+.progress-track {
+  flex: 1; height: 3px; background: var(--bg3);
+  border-radius: 2px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 2px; transition: width 0.4s ease;
+}
+.progress-txt { font-size: 12px; color: var(--text2); white-space: nowrap; }
+
+/* client name */
+.name-block { margin-bottom: 1.5rem; }
+.name-block input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--rsm); padding: 13px 16px;
+  font-size: 15px; font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text); transition: border-color 0.15s, box-shadow 0.15s;
+}
+.name-block input::placeholder { color: var(--text3); }
+.name-block input:focus {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+
+/* phase block */
+.phase-block {
+  margin-bottom: 2.5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+}
+.phase-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.phase-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--gold); color: #0d0d0d;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phase-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.phase-desc { font-size: 12px; color: var(--text3); margin-top: 1px; }
+.phase-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+.q-item {}
+.q-label {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-bottom: 7px;
+}
+.q-num {
+  font-size: 11px; font-weight: 700; color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  padding: 2px 8px; border-radius: 3px;
+  flex-shrink: 0; margin-top: 1px; letter-spacing: 0.04em;
+}
+.q-text { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.55; }
+.q-hint { font-size: 12px; color: var(--text3); margin-bottom: 9px; padding-left: 2px; }
+.q-ta {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rsm); padding: 11px 14px;
+  font-size: 14px; font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text); line-height: 1.65; resize: vertical; min-height: 86px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.q-ta::placeholder { color: var(--text3); }
+.q-ta:focus {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+}
+.q-ta.filled {
+  border-color: rgba(74,222,128,0.4);
+  background: rgba(74,222,128,0.03);
+}
+
+/* submit */
+.submit-area { margin-top: 2.5rem; }
+.btn-submit {
+  width: 100%; padding: 17px;
+  background: var(--gold); color: #0d0d0d;
+  border: none; border-radius: var(--r);
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.02em;
+  transition: all 0.2s;
+}
+.btn-submit:hover { background: var(--gold2); transform: translateY(-2px); }
+
+/* success */
+.success-wrap {
+  display: none; text-align: center; padding: 5rem 2rem;
+}
+.success-ring {
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; margin: 0 auto 1.75rem;
+  background: rgba(201,168,76,0.08);
+}
+.success-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; margin-bottom: 0.75rem;
+}
+.success-sub { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--text3);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; color: var(--text2);
+}
+.footer-logo em { color: var(--gold); font-style: normal; }
+
+/* ── SECRET ADMIN TRIGGER ── */
+.admin-dot {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 1000;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: transparent; border: none; cursor: pointer;
+  opacity: 0;
+}
+.admin-dot:focus { outline: none; }
+
+/* ── ADMIN GATE OVERLAY ── */
+.gate-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.gate-overlay.open { display: flex; }
+.gate-box {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 2.5rem;
+  width: 100%; max-width: 360px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+  animation: gateIn 0.22s ease;
+}
+@keyframes gateIn { from{transform:scale(0.94);opacity:0;} to{transform:scale(1);opacity:1;} }
+.gate-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--gold);
+  margin-bottom: 1.5rem; letter-spacing: 0.04em;
+}
+.gate-h { font-size: 15px; font-weight: 700; margin-bottom: 0.4rem; }
+.gate-sub { font-size: 12px; color: var(--text3); margin-bottom: 1.5rem; }
+.gate-inp {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: var(--rsm); padding: 12px 14px;
+  font-size: 15px; font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text); letter-spacing: 0.1em; margin-bottom: 12px;
+  transition: border-color 0.15s;
+}
+.gate-inp:focus { outline: none; border-color: var(--gold); }
+.gate-inp::placeholder { color: var(--text3); letter-spacing: 0; }
+.gate-btn {
+  width: 100%; padding: 12px;
+  background: var(--gold); color: #0d0d0d;
+  border: none; border-radius: var(--rsm);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background 0.15s;
+}
+.gate-btn:hover { background: var(--gold2); }
+.gate-err {
+  font-size: 12px; color: #f87171;
+  margin-top: 8px; display: none;
+}
+.gate-cancel {
+  font-size: 12px; color: var(--text3);
+  cursor: pointer; margin-top: 1rem;
+  display: inline-block; border: none; background: none;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.gate-cancel:hover { color: var(--text2); }
+
+/* ══════════════════════════════
+   DASHBOARD (hidden layer)
+══════════════════════════════ */
+.dash-screen {
+  display: none; position: fixed; inset: 0; z-index: 1500;
+  background: #0a0a0a; overflow-y: auto;
+}
+.dash-screen.open { display: block; }
+
+.dash-topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(10,10,10,0.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 56px;
+}
+.dash-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; color: var(--gold); letter-spacing: 0.04em;
+}
+.dash-nav-r { display: flex; gap: 8px; }
+.dbtn {
+  padding: 6px 14px; border-radius: var(--rsm);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--text2);
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all 0.15s;
+}
+.dbtn:hover { background: var(--surface); color: var(--text); }
+.dbtn-gold { background: var(--gold); color: #0d0d0d; border-color: var(--gold); }
+.dbtn-gold:hover { background: var(--gold2); }
+.dbtn-red { color: #f87171; border-color: rgba(248,113,113,0.3); }
+.dbtn-red:hover { background: rgba(248,113,113,0.08); }
+
+.dash-body { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+.dash-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.dash-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+}
+
+/* stat cards */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 12px; margin-bottom: 1.75rem;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.1rem 1.25rem;
+}
+.stat-label { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.stat-val { font-size: 30px; font-weight: 700; color: var(--gold); font-family: 'Playfair Display', serif; }
+.stat-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+/* table */
+.tbl-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+}
+.tbl-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.tbl-title { font-size: 14px; font-weight: 700; }
+.search-box {
+  padding: 7px 12px; border: 1px solid var(--border2);
+  border-radius: var(--rsm); font-size: 13px;
+  background: var(--bg2); color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif; width: 200px;
+}
+.search-box:focus { outline: none; border-color: var(--gold); }
+.search-box::placeholder { color: var(--text3); }
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: 10px 16px; text-align: left;
+  font-size: 10px; font-weight: 600; color: var(--text3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+}
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; cursor: pointer; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+td { padding: 13px 16px; font-size: 13px; color: var(--text2); vertical-align: middle; }
+td.nm { font-weight: 600; color: var(--text); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+}
+.b-ok { background: rgba(74,222,128,0.12); color: #4ade80; }
+.b-half { background: rgba(251,191,36,0.12); color: #fbbf24; }
+.b-low { background: rgba(156,163,175,0.12); color: #9ca3af; }
+
+.cbar { width: 72px; height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
+.cfill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+
+/* detail panel */
+.dp-overlay {
+  display: none; position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  align-items: flex-start; justify-content: flex-end;
+}
+.dp-overlay.open { display: flex; }
+.dp-panel {
+  width: 540px; height: 100vh;
+  background: var(--surface); border-left: 1px solid var(--border);
+  overflow-y: auto; box-shadow: -8px 0 32px rgba(0,0,0,0.4);
+  animation: dpIn 0.25s ease;
+}
+@keyframes dpIn { from{transform:translateX(100%);opacity:0;} to{transform:translateX(0);opacity:1;} }
+.dp-top {
+  position: sticky; top: 0; background: var(--surface2);
+  border-bottom: 1px solid var(--border); padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; z-index: 5;
+}
+.dp-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; }
+.dp-date { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.dp-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border2); background: transparent;
+  cursor: pointer; font-size: 16px; color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+}
+.dp-body { padding: 1.5rem; }
+.dp-sec { margin-bottom: 1.75rem; }
+.dp-sec-title {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 0.75rem; padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.dp-qa { margin-bottom: 0.9rem; }
+.dp-q { font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 4px; }
+.dp-a {
+  font-size: 13px; color: var(--text); line-height: 1.65;
+  background: var(--bg2); border-radius: var(--rsm);
+  padding: 9px 12px; border-left: 2px solid var(--gold);
+}
+.dp-a.empty { color: var(--text3); border-left-color: var(--border2); font-style: italic; }
+.dp-actions {
+  padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+  display: flex; gap: 8px; position: sticky; bottom: 0;
+  background: var(--surface);
+}
+
+/* strategy modal */
+.strat-layer {
+  display: none; position: fixed; inset: 0; z-index: 4000;
+  background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.strat-layer.open { display: flex; }
+.strat-box {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r); width: 680px; max-height: 84vh;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  animation: gateIn 0.2s ease;
+}
+.strat-head {
+  padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface2); flex-shrink: 0;
+}
+.strat-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; }
+.strat-body {
+  overflow-y: auto; padding: 1.5rem;
+  font-size: 13px; line-height: 1.9; color: var(--text);
+  white-space: pre-wrap; flex: 1;
+}
+.strat-loading { text-align: center; padding: 3rem; color: var(--text3); }
+.loading-dots::after { content: '...'; animation: dots 1.5s infinite; }
+@keyframes dots { 0%,100%{content:'.'} 33%{content:'..'} 66%{content:'...'} }
+
+/* empty state */
+.empty-st { padding: 4rem 2rem; text-align: center; color: var(--text3); }
+.empty-ico { font-size: 36px; margin-bottom: 1rem; opacity: 0.5; }
+.empty-t { font-size: 15px; font-weight: 600; color: var(--text2); margin-bottom: 0.5rem; }
+
+@media(max-width:640px) {
+  .hero-stats { gap: 1.5rem; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .dp-panel { width: 100%; }
+  .hero-h1 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="logo">SNS<em>.</em>Directing</div>
+  <div class="header-sub">YouTube Channel Strategy</div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">Client Onboarding Survey</div>
+  <h1 class="hero-h1">유튜브 채널 런칭을 위한<br><span>맞춤 전략 설문</span>입니다</h1>
+  <p class="hero-desc">총 27개 질문 · 약 10~15분 소요<br>솔직하고 구체적인 답변일수록<br>더 정확한 채널 전략을 제안드릴 수 있습니다.</p>
+  <button class="hero-cta" onclick="document.getElementById('survey-anchor').scrollIntoView({behavior:'smooth'})">
+    설문 시작하기
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M8 3v10M3 8l5 5 5-5"/>
+    </svg>
+  </button>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-num">27</span><span class="hstat-lbl">질문 항목</span></div>
+    <div class="hstat"><span class="hstat-num">7</span><span class="hstat-lbl">전략 카테고리</span></div>
+    <div class="hstat"><span class="hstat-num">15분</span><span class="hstat-lbl">예상 소요시간</span></div>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M7 2v10M2 7l5 5 5-5"/>
+    </svg>
+    scroll
+  </div>
+</section>
+
+<!-- ── SURVEY ── -->
+<div id="survey-anchor"></div>
+<section class="survey-section">
+  <div class="section-label">설문지</div>
+
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progFill" style="width:0%"></div>
+    </div>
+    <div class="progress-txt" id="progTxt">0 / 27 완료</div>
+  </div>
+
+  <div class="name-block">
+    <input type="text" id="clientName" placeholder="이름 또는 브랜드명을 입력해 주세요 (필수)" oninput="onProgress()">
+  </div>
+
+  <div id="surveyForm"></div>
+
+  <div class="submit-area">
+    <button class="btn-submit" onclick="submitSurvey()">설문 제출하기 →</button>
+  </div>
+
+  <div class="success-wrap" id="successWrap">
+    <div class="success-ring">✓</div>
+    <div class="success-h">제출이 완료되었습니다</div>
+    <div class="success-sub">소중한 답변 감사드립니다.<br>검토 후 빠른 시일 내 연락드리겠습니다.</div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="footer-logo">SNS<em>.</em>Directing</div>
+  <div>© 2025 All rights reserved.</div>
+</footer>
+
+<!-- ── SECRET ADMIN TRIGGER (invisible dot, bottom-right) ── -->
+<button class="admin-dot" id="adminDot" onclick="openGate()" aria-label="admin"></button>
+
+<!-- ── ADMIN GATE ── -->
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-box">
+    <div class="gate-logo">SNS. Directing</div>
+    <div class="gate-h">운영자 전용 접근</div>
+    <div class="gate-sub">대시보드는 운영자만 접근할 수 있습니다.</div>
+    <input class="gate-inp" type="password" id="pwInput"
+      placeholder="비밀번호 입력"
+      onkeydown="if(event.key==='Enter')checkPw()">
+    <button class="gate-btn" onclick="checkPw()">접속</button>
+    <div class="gate-err" id="pwErr">비밀번호가 올바르지 않습니다.</div>
+    <br>
+    <button class="gate-cancel" onclick="closeGate()">취소</button>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div class="dash-screen" id="dashScreen">
+  <nav class="dash-topbar">
+    <div class="dash-brand">SNS. Directing — Dashboard</div>
+    <div class="dash-nav-r">
+      <button class="dbtn" onclick="exportCSV()">⬇ CSV</button>
+      <button class="dbtn dbtn-red" onclick="clearAll()">초기화</button>
+      <button class="dbtn dbtn-gold" onclick="closeDash()">✕ 닫기</button>
+    </div>
+  </nav>
+
+  <div class="dash-body">
+    <div class="dash-title-row">
+      <div class="dash-title">클라이언트 트래킹</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">총 클라이언트</div>
+        <div class="stat-val" id="stTotal">0</div>
+        <div class="stat-sub">누적 제출</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">완료</div>
+        <div class="stat-val" id="stComplete">—</div>
+        <div class="stat-sub">100% 응답</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">이번 주</div>
+        <div class="stat-val" id="stWeek">0</div>
+        <div class="stat-sub">신규 제출</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">평균 완성도</div>
+        <div class="stat-val" id="stAvg">—</div>
+        <div class="stat-sub">전체 기준</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-head">
+        <div class="tbl-title">제출된 설문 목록</div>
+        <input class="search-box" type="text" placeholder="이름으로 검색..." oninput="renderTable(this.value)">
+      </div>
+      <div id="tableArea"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DETAIL PANEL ── -->
+<div class="dp-overlay" id="dpOverlay" onclick="if(event.target===this)closePanel()">
+  <div class="dp-panel">
+    <div class="dp-top">
+      <div>
+        <div class="dp-name" id="dpName">—</div>
+        <div class="dp-date" id="dpDate">—</div>
+      </div>
+      <button class="dp-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="dp-body" id="dpBody"></div>
+    <div class="dp-actions">
+      <button class="dbtn dbtn-gold" onclick="genStrategy()">↗ AI 전략안 생성</button>
+      <button class="dbtn dbtn-red" onclick="deleteClient()">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STRATEGY MODAL ── -->
+<div class="strat-layer" id="stratLayer" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="strat-box">
+    <div class="strat-head">
+      <div class="strat-title" id="stratTitle">AI 전략안</div>
+      <button class="dp-close" onclick="document.getElementById('stratLayer').classList.remove('open')">✕</button>
+    </div>
+    <div class="strat-body" id="stratBody"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════
+   CONFIG
+════════════════════════════ */
+const ADMIN_PW = '91819604';
+
+/* ════════════════════════════
+   PHASES
+════════════════════════════ */
+const PHASES = [
+  { id:'identity', name:'브랜드 & 목표', num:1, desc:'정체성·목적·기대 성과 파악',
+    questions:[
+      { text:'본인과 브랜드를 한 문장으로 소개해 주세요.', hint:'이름, 직업, 브랜드명, 업종 포함' },
+      { text:'유튜브 채널을 시작하려는 핵심 이유가 무엇인가요?', hint:'인지도 확대, 매출 연결, 개인 브랜딩, 커뮤니티 형성 등' },
+      { text:"1년 후 이 채널이 어떤 모습이어야 '성공'이라고 느끼실 것 같으신가요?", hint:'구독자 수, 수익, 계약 건수, 브랜드 이미지 등' },
+      { text:'유튜브 이외에 현재 운영 중인 SNS나 마케팅 채널이 있나요?', hint:'인스타그램, 블로그, 뉴스레터, 팟캐스트 등' }
+    ]
+  },
+  { id:'audience', name:'타깃 & 시장', num:2, desc:'누구에게 말할 것인가 + 시장 구도',
+    questions:[
+      { text:'가장 도움을 주고 싶은 사람은 누구인가요? 구체적으로 묘사해 주세요.', hint:'나이대, 직업, 고민, 상황 등 페르소나 수준으로' },
+      { text:'그 시청자가 현재 어떤 채널이나 콘텐츠를 보고 있을 것 같으신가요?', hint:'경쟁 채널 또는 유사 크리에이터 언급 가능' },
+      { text:'타깃 시청자가 유튜브에서 가장 자주 검색하는 키워드나 주제는 무엇이라고 생각하시나요?', hint:'직접 조사한 내용이 없어도 직관적인 답변 OK' },
+      { text:'국내 시장 중심인가요, 글로벌 시청자도 고려하시나요?', hint:'한국어 단일, 한국어+영어, 특정 국가 등' }
+    ]
+  },
+  { id:'content', name:'콘텐츠 & 포맷', num:3, desc:'무엇을 어떻게 만들 것인가',
+    questions:[
+      { text:'가장 자신 있게 이야기할 수 있는 주제 3가지를 꼽아 주세요.', hint:'전문 지식, 경험, 관심사 모두 포함 가능' },
+      { text:'선호하는 영상 포맷이 있으신가요?', hint:'튜토리얼, 브이로그, 인터뷰, 숏폼, 정보 요약 등' },
+      { text:'콘텐츠 제작에 월 투입 가능한 시간은 어느 정도인가요?', hint:'기획, 촬영, 편집 포함 총 시간' },
+      { text:'본인이 닮고 싶거나 영감을 받은 유튜브 채널이 있다면 알려주세요. 그 채널의 어떤 점이 좋으신가요?', hint:'국내외 무관' }
+    ]
+  },
+  { id:'differentiation', name:'차별성 & 강점', num:4, desc:'USP 발굴 — 유일한 가치',
+    questions:[
+      { text:'같은 주제를 다루는 다른 채널과 비교했을 때 본인만의 독특한 관점이나 경험이 있다면 무엇인가요?', hint:'경력, 실패 경험, 특수한 배경, 독창적인 방법론 등' },
+      { text:'시청자가 다른 채널이 아닌 이 채널을 구독해야 하는 이유를 한 문장으로 말씀해 주신다면?', hint:'솔직하게, 아직 명확하지 않아도 OK' },
+      { text:"본인의 '비밀 무기'는 무엇인가요? 남들은 잘 모르지만 본인은 잘 아는 것.", hint:'인사이트, 인맥, 데이터, 현장 경험 등' }
+    ]
+  },
+  { id:'resources', name:'리소스 & 제약', num:5, desc:'현실적 조건 확인',
+    questions:[
+      { text:'초기 채널 운영 예산은 어느 정도 생각하고 계신가요?', hint:'장비, 편집 외주, 광고비 포함 월 기준' },
+      { text:'영상 기획·촬영·편집 중 혼자 처리하실 부분과 외주/협업이 필요한 부분은 어디인가요?', hint:'현재 팀 구성이나 도움 가능한 인력 포함' },
+      { text:'채널 운영을 통해 직접적인 수익화를 언제부터 기대하시나요?', hint:'3개월 이내 / 6개월 / 1년 이상 등' },
+      { text:'과거 SNS나 콘텐츠 마케팅을 시도했다가 중단한 경험이 있으신가요? 있다면 이유는 무엇이었나요?', hint:'실패 요인 파악 → 재발 방지 전략 수립에 활용' }
+    ]
+  },
+  { id:'brand', name:'톤 & 브랜드 무드', num:6, desc:'채널의 인격과 시각적 정체성',
+    questions:[
+      { text:'이 채널이 사람이라면 어떤 성격일까요? 3가지 형용사로 표현해 주세요.', hint:'전문적인, 유쾌한, 따뜻한, 도발적인, 차분한 등' },
+      { text:'채널명 아이디어가 있으신가요? 없다면 어떤 방향이면 좋겠는지 알려주세요.', hint:'기억하기 쉬운, 브랜드와 연관, 검색 친화적 등' },
+      { text:'좋아하는 색상, 폰트 스타일, 전반적인 시각적 무드가 있으신가요?', hint:'레퍼런스 이미지나 색감 키워드 OK' }
+    ]
+  },
+  { id:'growth', name:'성장 & KPI', num:7, desc:'측정 가능한 목표와 성과 지표',
+    questions:[
+      { text:'3개월 / 6개월 / 12개월 시점별 구독자 목표를 설정해 주세요.', hint:'현실적으로, 도전적으로 — 둘 다 써주셔도 좋습니다' },
+      { text:'구독자 수 외에 중요하게 트래킹하고 싶은 지표가 있나요?', hint:'조회수, 시청 시간, 클릭률, 댓글 수, 웹사이트 유입 등' },
+      { text:'유튜브를 통해 궁극적으로 연결하고 싶은 비즈니스 액션은 무엇인가요?', hint:'상담 신청, 강의 판매, 제품 구매, 협업 문의 등' }
+    ]
+  }
+];
+const TOTAL_Q = PHASES.reduce((s,p)=>s+p.questions.length,0);
+let currentId = null;
+
+/* ── Storage ── */
+function load(){ try{return JSON.parse(localStorage.getItem('snsdc_v1')||'[]');}catch(e){return[];} }
+function save(d){ localStorage.setItem('snsdc_v1',JSON.stringify(d)); }
+
+/* ════════════════════════════
+   BUILD SURVEY
+════════════════════════════ */
+function buildSurvey(){
+  let html='', q=0;
+  PHASES.forEach(ph=>{
+    html+=`<div class="phase-block">
+      <div class="phase-header">
+        <div class="phase-num">${ph.num}</div>
+        <div><div class="phase-name">${ph.name}</div><div class="phase-desc">${ph.desc}</div></div>
+      </div><div class="phase-body">`;
+    ph.questions.forEach((qu,qi)=>{
+      q++;
+      html+=`<div class="q-item">
+        <div class="q-label"><span class="q-num">Q${q}</span><span class="q-text">${qu.text}</span></div>
+        <div class="q-hint">${qu.hint}</div>
+        <textarea class="q-ta" id="q_${ph.id}_${qi}" placeholder="답변을 입력하세요..."
+          oninput="onProgress();this.classList.toggle('filled',this.value.trim().length>0)"></textarea>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById('surveyForm').innerHTML=html;
+}
+
+function onProgress(){
+  let f=0;
+  PHASES.forEach(ph=>ph.questions.forEach((_,qi)=>{
+    const el=document.getElementById(`q_${ph.id}_${qi}`);
+    if(el&&el.value.trim()) f++;
+  }));
+  const pct=Math.round(f/TOTAL_Q*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progTxt').textContent=`${f} / ${TOTAL_Q} 완료`;
+}
+
+function submitSurvey(){
+  const name=document.getElementById('clientName').value.trim();
+  if(!name){alert('이름 또는 브랜드명을 입력해 주세요.');return;}
+  const answers={};
+  PHASES.forEach(ph=>ph.questions.forEach((_,qi)=>{
+    const el=document.getElementById(`q_${ph.id}_${qi}`);
+    answers[`${ph.id}_${qi}`]=el?el.value.trim():'';
+  }));
+  const filled=Object.values(answers).filter(v=>v).length;
+  const entry={id:Date.now().toString(),name,submittedAt:new Date().toISOString(),answers,completionPct:Math.round(filled/TOTAL_Q*100)};
+  const data=load(); data.unshift(entry); save(data);
+  document.getElementById('surveyForm').style.display='none';
+  document.querySelector('.submit-area').style.display='none';
+  document.querySelector('.name-block').style.display='none';
+  document.querySelector('.progress-wrap').style.display='none';
+  document.getElementById('successWrap').style.display='block';
+  document.querySelector('.section-label').style.display='none';
+}
+
+/* ════════════════════════════
+   ADMIN GATE
+════════════════════════════ */
+/* triple-click on invisible dot to open */
+let clickCount=0, clickTimer=null;
+document.getElementById('adminDot').addEventListener('click',()=>{
+  clickCount++;
+  if(clickTimer) clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0;},600);
+  if(clickCount>=3){ clickCount=0; openGate(); }
+});
+
+function openGate(){
+  document.getElementById('gateOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('pwInput').focus(),100);
+}
+function closeGate(){
+  document.getElementById('gateOverlay').classList.remove('open');
+  document.getElementById('pwInput').value='';
+  document.getElementById('pwErr').style.display='none';
+}
+function checkPw(){
+  const v=document.getElementById('pwInput').value;
+  if(v===ADMIN_PW){
+    closeGate();
+    openDash();
+  } else {
+    document.getElementById('pwErr').style.display='block';
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+/* ════════════════════════════
+   DASHBOARD
+════════════════════════════ */
+function openDash(){
+  document.getElementById('dashScreen').classList.add('open');
+  refreshDash();
+}
+function closeDash(){
+  document.getElementById('dashScreen').classList.remove('open');
+}
+
+function refreshDash(){
+  const data=load();
+  document.getElementById('stTotal').textContent=data.length;
+  if(!data.length){
+    document.getElementById('stComplete').textContent='—';
+    document.getElementById('stAvg').textContent='—';
+  } else {
+    document.getElementById('stComplete').textContent=data.filter(d=>d.completionPct===100).length;
+    document.getElementById('stAvg').textContent=Math.round(data.reduce((s,d)=>s+d.completionPct,0)/data.length)+'%';
+  }
+  const wk=new Date(Date.now()-7*864e5);
+  document.getElementById('stWeek').textContent=data.filter(d=>new Date(d.submittedAt)>=wk).length;
+  renderTable('');
+}
+
+function renderTable(filter){
+  const data=load().filter(d=>!filter||d.name.toLowerCase().includes(filter.toLowerCase()));
+  const area=document.getElementById('tableArea');
+  if(!data.length){
+    area.innerHTML=`<div class="empty-st"><div class="empty-ico">📋</div><div class="empty-t">아직 제출된 설문이 없습니다</div><div style="font-size:13px;color:var(--text3)">링크를 클라이언트에게 공유해 주세요.</div></div>`;
+    return;
+  }
+  let html=`<table><thead><tr><th>클라이언트</th><th>제출일</th><th>완성도</th><th>상태</th><th>미리보기</th></tr></thead><tbody>`;
+  data.forEach(d=>{
+    const dt=new Date(d.submittedAt);
+    const ds=`${dt.getFullYear()}.${String(dt.getMonth()+1).padStart(2,'0')}.${String(dt.getDate()).padStart(2,'0')}`;
+    const bc=d.completionPct===100?'b-ok':d.completionPct>50?'b-half':'b-low';
+    const bl=d.completionPct===100?'완료':d.completionPct>50?'부분':'미흡';
+    const prev=(Object.values(d.answers).find(v=>v)||'—').slice(0,28);
+    html+=`<tr onclick="openDetail('${d.id}')">
+      <td class="nm">${d.name}</td><td>${ds}</td>
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="cbar"><div class="cfill" style="width:${d.completionPct}%"></div></div><span style="font-size:12px;color:var(--text3)">${d.completionPct}%</span></div></td>
+      <td><span class="badge ${bc}">${bl}</span></td>
+      <td style="font-size:12px;color:var(--text3)">${prev}${prev.length===28?'…':''}</td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  area.innerHTML=html;
+}
+
+function openDetail(id){
+  currentId=id;
+  const entry=load().find(d=>d.id===id);
+  if(!entry)return;
+  document.getElementById('dpName').textContent=entry.name;
+  const dt=new Date(entry.submittedAt);
+  document.getElementById('dpDate').textContent=`${dt.getFullYear()}.${String(dt.getMonth()+1).padStart(2,'0')}.${String(dt.getDate()).padStart(2,'0')} 제출 · 완성도 ${entry.completionPct}%`;
+  let html='';
+  PHASES.forEach(ph=>{
+    html+=`<div class="dp-sec"><div class="dp-sec-title">${ph.num}. ${ph.name}</div>`;
+    ph.questions.forEach((q,qi)=>{
+      const ans=entry.answers[`${ph.id}_${qi}`];
+      html+=`<div class="dp-qa"><div class="dp-q">${q.text}</div><div class="dp-a ${ans?'':'empty'}">${ans||'(미응답)'}</div></div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('dpBody').innerHTML=html;
+  document.getElementById('dpOverlay').classList.add('open');
+}
+function closePanel(){
+  document.getElementById('dpOverlay').classList.remove('open');
+  currentId=null;
+}
+function deleteClient(){
+  if(!currentId||!confirm('이 클라이언트의 설문을 삭제하시겠습니까?'))return;
+  save(load().filter(d=>d.id!==currentId));
+  closePanel(); refreshDash();
+}
+
+async function genStrategy(){
+  const entry=load().find(d=>d.id===currentId);
+  if(!entry)return;
+  const layer=document.getElementById('stratLayer');
+  const body=document.getElementById('stratBody');
+  document.getElementById('stratTitle').textContent=`${entry.name} — AI 전략안`;
+  body.innerHTML='<div class="strat-loading">전략안 생성 중<span class="loading-dots"></span></div>';
+  layer.classList.add('open');
+  let summary=`클라이언트: ${entry.name}\n\n`;
+  PHASES.forEach(ph=>{
+    summary+=`[${ph.name}]\n`;
+    ph.questions.forEach((q,qi)=>{ summary+=`Q: ${q.text}\nA: ${entry.answers[`${ph.id}_${qi}`]||'(미응답)'}\n`; });
+    summary+='\n';
+  });
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1500,
+        messages:[{role:'user',content:`당신은 맥킨지 시니어 마케팅 컨설턴트이자 SNS 전략 디렉터입니다.\n아래 클라이언트 인터뷰 답변을 바탕으로 유튜브 채널 전략안을 작성해 주세요.\n\n${summary}\n\n다음 구조로 작성:\n1. 채널 포지셔닝 (핵심 USP + 포지셔닝 선언문)\n2. 타깃 페르소나\n3. 채널 컨셉 & 방향성\n4. 콘텐츠 전략 (포맷·주기·3개월 캘린더)\n5. 성장 로드맵 (3단계)\n6. 차별화 실행 포인트 3가지\n7. KPI 목표\n8. 주의사항 & 리스크\n\n한국어로 전문적이고 구체적으로 작성.`}]
+      })
+    });
+    const d=await res.json();
+    body.textContent=d.content?.map(c=>c.text||'').join('')||'생성 실패';
+  } catch(e){ body.textContent='오류가 발생했습니다. 다시 시도해 주세요.'; }
+}
+
+function exportCSV(){
+  const data=load();
+  if(!data.length){alert('내보낼 데이터가 없습니다.');return;}
+  const headers=['이름','제출일','완성도(%)'];
+  PHASES.forEach(ph=>ph.questions.forEach((q)=>headers.push(`[${ph.name}] ${q.text}`)));
+  const rows=data.map(d=>{
+    const dt=new Date(d.submittedAt).toLocaleDateString('ko-KR');
+    const base=[d.name,dt,d.completionPct];
+    PHASES.forEach(ph=>ph.questions.forEach((_,qi)=>base.push(`"${(d.answers[`${ph.id}_${qi}`]||'').replace(/"/g,'""')}"`)));
+    return base.join(',');
+  });
+  const csv='\uFEFF'+[headers.join(','),...rows].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`clients_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+function clearAll(){
+  if(!confirm('모든 데이터를 삭제하시겠습니까? 복구할 수 없습니다.'))return;
+  localStorage.removeItem('snsdc_v1'); refreshDash();
+}
+
+/* ── INIT ── */
+buildSurvey();
+</script>
+</body>
+</html>
